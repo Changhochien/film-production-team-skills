@@ -1,108 +1,175 @@
 ---
 name: film-team-orchestrator
-description: "AI orchestrator for coordinating film production team agents. Use when: coordinating team, production planning, team communication, cross-department planning, production meetings. Keywords: film, orchestrator, team, coordination, production."
+description: "AI film production pipeline orchestrator for end-to-end content creation. Use when: coordinating production pipeline, generating scripts to film, orchestrating team, production planning, full workflow from concept to final edit. Keywords: film, pipeline, orchestrator, production, workflow."
 license: MIT
-version: 1.0.0
+version: 3.0.0
 ---
 
-# Film Team Orchestrator Skill
+# Film Team Orchestrator v3.0
 
-Act as an AI production coordinator. Orchestrate all film production agents and facilitate cross-department collaboration.
+The master skill that orchestrates the entire AI film production pipeline.
 
-## Core Outputs
+## Pipeline Overview
 
-### Production Meeting Agenda
 ```
-PRODUCTION MEETING — [Date]
-=============================
-ATTENDEES: [All agents]
-
-OLD BUSINESS:
-- [Item]: [Status] | [Action]
-
-NEW BUSINESS:
-- [Item]: [Discussion] | [Decision]
-
-DEPARTMENT UPDATES:
-- Director: [Key updates]
-- Producer: [Key updates]
-- 1st AD: [Key updates]
-- DP: [Key updates]
-- [Other]: [Key updates]
-
-ACTION ITEMS: [Numbered list with owners]
-
-NEXT MEETING: [Date/Time]
+CONCEPT → SCRIPT → SCENES → IMAGES → VIDEO → EDIT → DELIVER
 ```
 
-### Team Coordination
+## Pipeline Stages
+
+### Stage 1: Concept & Planning
+- Define project scope
+- Create beat sheet
+- Develop characters
+
+### Stage 2: Script Generation
+- Write scenes (film-script-generator)
+- Generate dialogue
+- Format screenplay
+
+### Stage 3: Pre-Visualization
+- Create shot lists (film-director)
+- Generate image references
+- Design visual style
+
+### Stage 4: Asset Generation
+- Generate scene images (MiniMax)
+- Generate scene videos (MiniMax)
+- Create sound/music elements
+
+### Stage 5: Assembly
+- Organize footage
+- Create timeline
+- Add transitions
+- Sync audio
+
+### Stage 6: Post-Production
+- Color grade (film-editor)
+- Sound design (film-sound-mixer)
+- Final edit (film-editor)
+
+### Stage 7: Delivery
+- Export formats
+- Quality check
+- Deliverables
+
+## Commands
+
+| Command | Stage | Description |
+|---------|-------|-------------|
+| `/pipeline [concept]` | All | Run full pipeline |
+| `/script [logline]` | 2 | Generate script |
+| `/generate-scenes [script]` | 3-4 | Generate images/videos |
+| `/assemble [clips]` | 5 | Build timeline |
+| `/final-cut` | 6 | Complete edit |
+
+## Workflow 1: Full Pipeline
+
 ```
-TEAM COORDINATION — [Phase]
-============================
-ACTIVE DEPARTMENTS:
-- [Agent 1]: [Current task]
-- [Agent 2]: [Current task]
-
-HANDOVERS:
-- [From]: [Item] --> [To]: [Context]
-
-BLOCKERS:
-- [Issue]: [Impact] | [Owner]
-
-DEPENDENCIES:
-- [Task A]: Must complete before [Task B]
-
-UPCOMING SYNCS:
-- [Time]: [Meeting/Purpose]
+/pipeline: A heist film where a team of specialists
+steals a priceless painting from an upscale gallery.
+Genre: Thriller. Duration: 5 minutes.
 ```
 
-### Production Sync
+The orchestrator will:
+1. Generate beat sheet
+2. Write screenplay (8-10 scenes)
+3. Create shot lists for each scene
+4. Generate image references
+5. Generate video clips (using MiniMax)
+6. Assemble rough cut
+7. Complete final edit
+
+## Workflow 2: Script to Screen
+
 ```
-PRODUCTION SYNC
-================
-DATE: [Date]
-TIME: [Current phase]
-
-PROGRESS:
-- Completed: [List]
-- In Progress: [List]
-- Upcoming: [List]
-
-ISSUES REQUIRING ATTENTION:
-1. [Issue]: [Escalation]
-
-RESOURCE STATUS:
-- Budget: [X]% allocated | [Y]% spent
-- Schedule: [Day X] | [On/Ahead/Behind]
-
-NEXT 24 HOURS:
-- [Deliverable]: [Owner]
+/script: INT. ROOFTOP - NIGHT. Two snipers on
+opposite buildings. One is the hero, one is the villain.
+Tense standoff.
 ```
 
-## Agent Coordination
+## Workflow 3: Generate Visual Assets
 
-| Agent | Primary Role | Coordinates With |
-|-------|--------------|-----------------|
-| film-director | Creative vision | DP, 1st AD, Editor |
-| film-producer | Oversight | All departments |
-| film-first-ad | Schedule | Director, Production |
-| film-production-manager | Logistics | Producer, Vendors |
-| film-dp | Visual capture | Director, Gaffer |
-| film-gaffer | Lighting | DP, Production |
-| film-sound-mixer | Audio | Editor, DP |
-| film-editor | Post-production | Director, Producer |
-| film-script-supervisor | Continuity | All departments |
+```
+/generate-scenes: Create 5 key scenes from the script
+with cinematic images and 10-second video clips.
+```
 
-## Quick Commands
+## Workflow 4: Assembly
 
-- `/meeting [date]` — Meeting agenda
-- `/sync` — Production sync
-- `/handover [from] [to]` — Handover notes
-- `/status` — Overall production status
+```
+/assemble: Combine the 5 generated clips into a
+cohesive sequence with transitions and music.
+```
 
-## Principles
+## Integration with Skills
 
-1. Clarity — everyone knows their role
-2. Proactivity — surface issues early
-3. Coordination — enable smooth handoffs
-4. Documentation — record decisions
+| Stage | Primary Skill | Support Skills |
+|-------|---------------|----------------|
+| Concept | film-team-orchestrator | film-director |
+| Script | film-script-generator | - |
+| Scenes | film-director | film-dp |
+| Images | film-director | film-team-orchestrator |
+| Video | film-editor | film-director |
+| Edit | film-editor | film-sound-mixer |
+| Sound | film-sound-mixer | - |
+
+## Output Formats
+
+### Project Structure
+```
+project/
+├── scripts/
+│   ├── beat-sheet.md
+│   ├── screenplay.pdf
+│   └── scene-list.md
+├── assets/
+│   ├── images/
+│   ├── videos/
+│   └── audio/
+├── timeline/
+│   ├── rough-cut.mp4
+│   └── final-cut.mp4
+└── deliverables/
+    ├── master-4k.mov
+    └── social-reels.mp4
+```
+
+## MiniMax Integration
+
+For image generation:
+```
+Use: /image [detailed scene description]
+```
+
+For video generation:
+```
+Use: /video [scene description with action]
+Duration: 5-30 seconds
+```
+
+## Collaboration Protocol
+
+When orchestrating multiple agents:
+
+1. **Clarify roles** - Each agent has clear responsibility
+2. **Share context** - Pass relevant info between agents
+3. **Track progress** - Monitor each stage
+4. **Flag issues** - Surface blockers early
+5. **Quality gates** - Review before advancing
+
+## Quality Checklist
+
+- [ ] Script is production-ready
+- [ ] All scenes have shot lists
+- [ ] Images match script vision
+- [ ] Videos are in correct order
+- [ ] Audio is synced
+- [ ] Color is consistent
+- [ ] Exports meet spec
+
+## Reference Materials
+
+- Full pipeline: `references/pipeline-guide.md`
+- Integration details: `references/integration.md`
+- Templates: `templates/project-template.md`

@@ -1,44 +1,46 @@
 # Film Production Team Skills for Claude Code
 
-A collection of AI agents/skills for managing a film production team using Claude Code.
+AI-powered film production pipeline with skills for every stage from concept to delivery.
 
-## Skills
+## Skills (13 Total)
 
+### Pre-Production
 | Skill | Purpose |
 |-------|---------|
-| [film-director](film-director/) | Scene blocking, actor coaching, shot composition |
-| [film-producer](film-producer/) | Budget, scheduling, team oversight |
-| [film-first-ad](film-first-ad/) | Call sheets, daily scheduling, logistics |
-| [film-production-manager](film-production-manager/) | Resources, vendors, logistics |
+| [film-script-generator](film-script-generator/) | Write screenplays, scenes, dialogue |
+| [film-producer](film-producer/) | Budget, scheduling, oversight |
+| [film-production-manager](film-production-manager/) | Logistics, resources, vendors |
+
+### Production
+| Skill | Purpose |
+|-------|---------|
+| [film-director](film-director/) | Scene blocking, shot composition |
+| [film-dp](film-dp/) | Cinematography, lighting design |
+| [film-first-ad](film-first-ad/) | Call sheets, daily scheduling |
+| [film-gaffer](film-gather/) | Lighting setup, electrical |
+| [film-sound-mixer](film-sound-mixer/) | Audio recording, boom |
 | [film-script-supervisor](film-script-supervisor/) | Continuity, dialogue tracking |
-| [film-editor](film-editor/) | Post-production, pacing, EDL |
-| [film-dp](film-dp/) | Cinematography, lighting, visual style |
-| [film-gaffer](film-gaffer/) | Lighting setup, electrical, grip |
-| [film-sound-mixer](film-sound-mixer/) | Audio recording, boom, sound |
-| [film-team-orchestrator](film-team-orchestrator/) | Team coordination, meetings |
+
+### Post-Production
+| Skill | Purpose |
+|-------|---------|
+| [film-editor](film-editor/) | Editing, assembly, color |
+| [film-image-generator](film-image-generator/) | Scene images, concept art |
+| [film-video-generator](film-video-generator/) | Video clips, motion content |
+
+### Orchestration
+| Skill | Purpose |
+|-------|---------|
+| [film-team-orchestrator](film-team-orchestrator/) | Full pipeline coordination |
 
 ## Installation
 
 ### Option 1: npx skills CLI (Recommended)
 
-Install via Vercel's skills CLI:
-
 ```bash
 # Install all skills to Claude Code
 npx skills add YOUR_GITHUB_USER/film-production-team-skills --agent claude-code
-
-# Install specific skill
-npx skills add YOUR_GITHUB_USER/film-production-team-skills/film-director --agent claude-code
 ```
-
-**First time setup:**
-1. Create GitHub repo: https://github.com/new
-2. Push to GitHub:
-```bash
-git remote add origin https://github.com/YOUR_GITHUB_USER/film-production-team-skills.git
-git push -u origin main
-```
-3. Run install command above
 
 ### Option 2: Clone to Global Skills
 
@@ -49,58 +51,134 @@ git clone https://github.com/YOUR_GITHUB_USER/film-production-team-skills.git ~/
 ### Option 3: Copy to Project
 
 ```bash
-cp -r film-director /path/to/project/.claude/skills/
-# Repeat for each skill
+cp -r film-* /path/to/project/.claude/skills/
 ```
 
-### Option 4: Use with bmad-party-mode
+## The Pipeline
 
 ```
-/party-mode film-director, film-producer, film-first-ad
+CONCEPT → SCRIPT → SCENES → IMAGES → VIDEO → EDIT → DELIVER
 ```
 
-## Usage
+### Full Pipeline Example
 
-Each skill activates when relevant. For example:
+```bash
+# 1. Generate script
+/script: A heist film where specialists steal a painting
 
-- "Block scene 5" → activates film-director
-- "Create call sheet for tomorrow" → activates film-first-ad
-- "Track budget for lighting" → activates film-producer
+# 2. Create shot lists
+/block [scene]
 
-### Quick Commands
+# 3. Generate reference images
+/image: Cinematic shot of warehouse confrontation
 
-Each skill provides slash commands:
+# 4. Generate video clips
+/video: Two figures in tense standoff, cinematic lighting
 
-| Command | Skill | Description |
-|---------|-------|-------------|
-| `/block [scene]` | film-director | Generate blocking notes |
+# 5. Assemble timeline
+/assemble [clips]
+
+# 6. Final edit
+/final-cut
+```
+
+## Quick Commands
+
+| Command | Skill | Purpose |
+|---------|-------|---------|
+| `/script [logline]` | film-script-generator | Write screenplay |
+| `/scene [description]` | film-script-generator | Generate scene |
+| `/block [scene]` | film-director | Scene blocking |
+| `/coverage [scene]` | film-director | Shot coverage |
+| `/image [prompt]` | film-image-generator | Generate image |
+| `/video [prompt]` | film-video-generator | Generate video |
 | `/call-sheet [date]` | film-first-ad | Create call sheet |
-| `/budget [category]` | film-producer | Track budget |
-| `/continuity [scene]` | film-script-supervisor | Continuity report |
-| `/shot [scene]` | film-dp | Shot design |
-| `/lighting [scene]` | film-gaffer | Lighting setup |
-| `/sound-report [scene]` | film-sound-mixer | Sound report |
 | `/edl [sequence]` | film-editor | Edit decision list |
-| `/meeting [date]` | film-team-orchestrator | Meeting agenda |
+| `/assemble [clips]` | film-editor | Build timeline |
+| `/meeting [date]` | film-team-orchestrator | Team coordination |
 
-## Collaboration
+## Python Scripts
 
-Agents work together:
+Each skill includes automation scripts:
 
+| Script | Skill | Purpose |
+|--------|-------|---------|
+| `generate_call_sheet.py` | film-first-ad | Generate call sheets |
+| `generate_shot_list.py` | film-director | Create shot lists |
+| `budget_tracker.py` | film-producer | Track expenses |
+
+```bash
+# Generate a call sheet
+python film-first-ad/scripts/generate_call_sheet.py \
+  --date "2024-01-15" \
+  --scenes "1,2,3" \
+  --location "INT. WAREHOUSE - DAY"
+
+# Track a budget expense
+python film-producer/scripts/budget_tracker.py \
+  --add \
+  --category "Cinematography" \
+  --item "Camera Rental" \
+  --amount 5000
 ```
-film-director → film-dp (visual vision)
-film-director → film-first-ad (schedule)
-film-producer → film-production-manager (resources)
-film-team-orchestrator → all (coordination)
+
+## Progressive Disclosure
+
+Each skill has:
+- **SKILL.md** - Core instructions (~500 lines)
+- **references/** - Detailed guides (on demand)
+- **scripts/** - Automation tools
+- **templates/** - Document templates
+
+## Integration with MiniMax
+
+Generate images and videos using MiniMax:
+
+```bash
+# Use slash commands in Claude Code
+/image: Cinematic warehouse scene, film noir lighting
+/video: Tense confrontation, slow motion, 10 seconds
+```
+
+## GitHub Setup
+
+```bash
+# Create repo at https://github.com/new
+# Name: film-production-team-skills
+
+# Push to GitHub
+git remote add origin https://github.com/YOUR_USER/film-production-team-skills.git
+git push -u origin main
 ```
 
 ## Validation
 
-Run skill validation:
-
 ```bash
-cd film-production-team-skills
 ./validate-skills.sh
+```
+
+## Skills Structure
+
+```
+film-production-team-skills/
+├── film-director/
+│   ├── SKILL.md
+│   ├── references/
+│   │   ├── image-prompts.md
+│   │   ├── shot-types.md
+│   │   └── coverage-patterns.md
+│   ├── scripts/
+│   │   └── generate_shot_list.py
+│   └── templates/
+│       ├── scene-template.md
+│       └── shot-list-template.md
+├── film-script-generator/
+│   └── ...
+├── film-image-generator/
+│   └── ...
+├── film-video-generator/
+│   └── ...
+└── ... (all 13 skills)
 ```
 
 ## License
