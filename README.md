@@ -19,25 +19,41 @@ A collection of AI agents/skills for managing a film production team using Claud
 
 ## Installation
 
-### Option 1: Copy to Project
+### Option 1: npx skills CLI (Recommended)
 
-Copy skill folders to your project's `.claude/skills/` directory:
+Install via Vercel's skills CLI:
 
 ```bash
-cp -r film-director /path/to/your/project/.claude/skills/
+# Install all skills to Claude Code
+npx skills add YOUR_GITHUB_USER/film-production-team-skills --agent claude-code
+
+# Install specific skill
+npx skills add YOUR_GITHUB_USER/film-production-team-skills/film-director --agent claude-code
 ```
+
+**First time setup:**
+1. Create GitHub repo: https://github.com/new
+2. Push to GitHub:
+```bash
+git remote add origin https://github.com/YOUR_GITHUB_USER/film-production-team-skills.git
+git push -u origin main
+```
+3. Run install command above
 
 ### Option 2: Clone to Global Skills
 
-Clone to your global Claude Code skills directory:
-
 ```bash
-git clone https://github.com/YOUR_USER/film-production-team-skills ~/.claude/skills/film-production-team
+git clone https://github.com/YOUR_GITHUB_USER/film-production-team-skills.git ~/.claude/skills/film-production-team
 ```
 
-### Option 3: Use with bmad-party-mode
+### Option 3: Copy to Project
 
-Reference skills from this repo when invoking party mode:
+```bash
+cp -r film-director /path/to/project/.claude/skills/
+# Repeat for each skill
+```
+
+### Option 4: Use with bmad-party-mode
 
 ```
 /party-mode film-director, film-producer, film-first-ad
