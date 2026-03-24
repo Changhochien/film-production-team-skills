@@ -1,0 +1,40 @@
+{
+  "skill_name": "film-production-team",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Block scene 5 where John confronts Sarah in the office. Make it tense and dramatic.",
+      "expected_output": "Scene blocking note with actor movements, camera placement, key beats, and coverage suggestions",
+      "files": [],
+      "skill_to_test": "film-director"
+    },
+    {
+      "id": 2,
+      "prompt": "Create a call sheet for tomorrow's shoot - INT. WAREHOUSE - DAY. We have 3 scenes: 12, 15, 18. Cast of 4.",
+      "expected_output": "Call sheet with call times, schedule breakdown, cast calls, crew wrap time",
+      "files": [],
+      "skill_to_test": "film-first-ad"
+    },
+    {
+      "id": 3,
+      "prompt": "Track the lighting budget. We've spent $12,400 on equipment rentals and need to rent an 800W LED panel for $800. What's our remaining budget if total is $50,000?",
+      "expected_output": "Budget breakdown showing remaining funds, allocation status",
+      "files": [],
+      "skill_to_test": "film-producer"
+    },
+    {
+      "id": 4,
+      "prompt": "Plan the lighting for the dream sequence - soft, ethereal, with subtle lens flare. The scene is INT. SARAH'S CHILDHOOD HOME - NIGHT.",
+      "expected_output": "Lighting setup with equipment list, positioning, power requirements, safety notes",
+      "files": [],
+      "skill_to_test": "film-gaffer"
+    },
+    {
+      "id": 5,
+      "prompt": "Create an EDL for sequence 3 with 5 cuts from scenes 15, 16, 17, 18, and 20.",
+      "expected_output": "Edit decision list with scene references, in/out points, durations",
+      "files": [],
+      "skill_to_test": "film-editor"
+    }
+  ]
+}
